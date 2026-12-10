@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Edgeless factors are excluded. When both factors have edges the source product edge-count identity ensures positive product size.",
+      "clause": "unrestricted-closure",
+      "conclusion": "The consequent gives the weak product positive size and equality in its own energy bound. Lean registers the positive closure implication.",
+      "definitions": "The same attainment predicate is applied to both factors and the weak product, using each graph’s own size, energy and Fourier ratio.",
+      "dependencies": "Theorem 1.1 and Definition 3.1 specify the invariant and the graph construction. Proposition 3.7 gives the coprime special case.",
+      "hypotheses": "Each factor has positive size and attains the bound. Decidability gives a finite presentation, and the orders may have any common divisor.",
+      "nonvacuity": "The complete graphs on three vertices belong to the equality class, as witnessed by the fixed result’s hypotheses.",
+      "quantifiers": "The claim quantifies over every pair of finite vertex types and every pair of simple graphs on them. The two arrows curry a single implication with two premises.",
+      "scope_and_credit": "All five authors of arXiv:2607.15598v1 pose unrestricted closure on p. 18 and restate it on p. 32. The later formal refutation belongs to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each repeated eigenvalue contributes according to its multiplicity and a zero eigenvalue contributes zero. An edgeless graph cannot satisfy the predicate.",
+      "clause": "positive-size-and-energy",
+      "conclusion": "Attainment is exact equality in the bound, with positivity part of the same predicate for any graph argument.",
+      "definitions": "The size is the cardinality of the unordered edge set. Energy sums absolute eigenvalues of the real Hermitian adjacency matrix.",
+      "dependencies": "Mathlib supplies edgeFinset.card, Hermitian adjacency eigenvalues and Real.sqrt. The source definition and lower bound are on pp. 1–2.",
+      "hypotheses": "The predicate requires strictly positive graph size and compares the minimum Fourier ratio to the energy divided by the square root of twice that size.",
+      "nonvacuity": "Positive edge count makes the real denominator positive. A complete graph on three vertices satisfies both parts of the predicate.",
+      "quantifiers": "The size and energy apply to each finite simple graph. The eigenvalue sum ranges over the finite spectrum counted with multiplicity.",
+      "scope_and_credit": "Theorem 1.1 credits reference [7] for the lower bound. The target concerns adjacency energy and the equality case posed by the present authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Loops give zero on the diagonal. Each unordered edge gives two entries, corresponding to its two ordered endpoints.",
+      "clause": "labeling-and-indicator",
+      "conclusion": "The real matrix entry is one precisely when the two inverse-labeled vertices are adjacent and zero otherwise.",
+      "definitions": "Fin of the graph order represents cyclic residues. Applying the equivalence inverse to each coordinate recovers the vertices for the adjacency test.",
+      "dependencies": "Section 1, p. 1 specifies the adjacency indicator. Lean uses Mathlib’s SimpleGraph and finite equivalences.",
+      "hypotheses": "The graph is finite and simple, with decidable adjacency. The input labeling must be a bijection from the whole vertex set.",
+      "nonvacuity": "Fintype.equivFin gives a labeling and a positive edge count ensures a nonzero indicator under every labeling.",
+      "quantifiers": "For every bijection from the vertex set to the cyclic index set, the indicator is defined for every ordered index pair.",
+      "scope_and_credit": "The indicator uses the single cyclic label set of the source, including when the graph is the weak product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding a multiple of N to a residue representative changes the exponential phase by an integral multiple of 2πi and leaves the value unchanged.",
+      "clause": "two-dimensional-dft",
+      "conclusion": "The resulting entry agrees with the two-dimensional DFT of the paper at the corresponding cyclic frequency pair.",
+      "definitions": "The factor is 1/N in the complex numbers. The exponent is minus 2πi times the grouped sum mx+ny divided by N.",
+      "dependencies": "Section 1, p. 1 gives this transform and its factorization as F f F. Lean uses Fin sums and the complex exponential.",
+      "hypotheses": "The intended application uses a graph with at least one edge, so N is at least two and the complex normalization denominator is positive as a real number.",
+      "nonvacuity": "The indicator of a graph with an edge has a positive Frobenius norm, preserved by the paper’s unitary Fourier transform.",
+      "quantifiers": "Every frequency pair m and n is indexed by Fin N. The nested sums enumerate every ordered pair x and y of residue representatives.",
+      "scope_and_credit": "Both the frozen formula and Lean use the negative-phase convention and the full factor 1/N from the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties among minimizing labelings yield the same minimum. Edgeless graphs lie outside the equality predicate.",
+      "clause": "fourier-ratio-and-minimum",
+      "conclusion": "The quantity is the minimum Fourier ratio over the entire cyclic labeling set, exactly as in section 1.",
+      "definitions": "The numerator is the sum of magnitudes. The Frobenius denominator is the square root of the sum of their squares.",
+      "dependencies": "Section 1, pp. 1–2 specifies both norms and the minimization. Mathlib supplies the infimum of a finite nonempty set.",
+      "hypotheses": "Positive edge count makes the input indicator nonzero. Parseval gives a positive Fourier denominator for every labeling.",
+      "nonvacuity": "The type of labelings contains Fintype.equivFin. This supplies the explicit nonemptiness witness for Finset.univ.inf'.",
+      "quantifiers": "The two sums cover every frequency pair. The outer finite minimum includes every bijection from the graph’s vertices to Fin of its order.",
+      "scope_and_credit": "The minimum includes all labelings on a single cyclic group, which is the graph invariant credited to reference [7] in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If either coordinate is fixed, the corresponding loopless adjacency test fails. Symmetry of both factor adjacencies gives symmetry of the product.",
+      "clause": "weak-product-adjacency",
+      "conclusion": "The constructed graph is precisely the weak product whose equality predicate forms the consequent.",
+      "definitions": "Adjacency is the conjunction of the two factor adjacencies on the Cartesian product of vertex sets.",
+      "dependencies": "Definition 3.1, p. 15 supplies the adjacency rule, and p. 17 gives the product edge-count identity.",
+      "hypotheses": "The graph operation is defined on all pairs. The closure claim assumes both factors have positive size and attain equality.",
+      "nonvacuity": "Picking one edge in each factor yields two adjacent product vertices, so a pair with positive-size factors has positive-size product.",
+      "quantifiers": "The construction applies to each pair of factor graphs, and its adjacency rule governs every pair of vertices in V × W.",
+      "scope_and_credit": "The source’s weak product uses both adjacency tests together. The Cartesian and strong products in section 3 have separate definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For coprime orders the Chinese remainder theorem identifies the natural product group with the cyclic group. Shared divisors also fall within the target.",
+      "clause": "cyclic-labeling-of-product",
+      "conclusion": "The product uses the same cyclic invariant as each factor, with its own total number of vertices as the modulus.",
+      "definitions": "The pair type has cardinality equal to the product of the factor orders. The Fin codomain is the residue set for the one cyclic group of that order.",
+      "dependencies": "Section 1 defines cyclic labeling. Section 3 explains the coprime identification used to prove the earlier estimate.",
+      "hypotheses": "The target and minimization do not constrain the greatest common divisor of the two finite vertex counts.",
+      "nonvacuity": "Two triangles have equal orders three and their weak product has nine vertices, so the required Fin 9 labeling set is nonempty.",
+      "quantifiers": "On the product, minimization again ranges over every bijection, now from the full pair type to Fin of its cardinality.",
+      "scope_and_credit": "The p. 18 remark explicitly asks about arbitrary weak products. The fixed TrureTuring counterexample uses noncoprime factor orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6f426baca1c44691afbb7b355eba83161a6c23ea5f0b77d327a8084ab1053eb3",
+  "repository": "lean4human/L4H-20261210-071201-90E5-GuptaIosevichEdgeComplexityWeakProduct",
+  "reviewer_operation": "site-review-ZbcdhH49wpkcpF3_2lfJdNsCj4nufL4tpxsfOPWrDkY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original p. 18 question and its p. 32 restatement fix unrestricted closure of the equality class. The frozen manuscript gives both positive-edge hypotheses and asks for equality on the weak product. The clauses cover the finite graph domain, size and adjacency energy, cyclic labeling, the two-dimensional transform, both norms and minimization, weak-product adjacency, and the full implication. Positive product size follows from the factor edges. Proposition 3.7 establishes the coprime case, while the later fixed TrureTuring theorem refutes the unrestricted implication.",
+  "source_digest": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29",
+  "target_id": "proposition"
+}
