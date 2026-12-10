@@ -24,6 +24,30 @@
           "value": "积图天然可用两个循环群的直积标号，而边复杂度使用单个循环群。这个问题问两个因子的顶点数任意时，弱积是否仍能达到能量下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Graphs with zero edges are outside attainment. Positive factor sizes ensure positive product size. Coprime orders are the proved special case in the source.",
+        "correspondence": {
+          "conclusion": "The weak product attains the energy lower bound evaluated on its own graph. Its positive edge count follows from the factor premises.",
+          "correspondence": "Fintype and SimpleGraph give the graph domain, finite equivalences give the cyclic labels, and the explicit sums and eigenvalues give the ratio and energy. Conjoined adjacency gives Definition 3.1.",
+          "definitions": "Section 1 defines the adjacency indicator, two-dimensional DFT, both norms, the minimum Fourier ratio and adjacency energy. Definition 3.1 specifies the weak product.",
+          "hypotheses": "Both graphs are finite, simple and have at least one edge. Each attains the energy lower bound. Their orders may have any common divisor.",
+          "reviewer": "site-review-ZbcdhH49wpkcpF3_2lfJdNsCj4nufL4tpxsfOPWrDkY",
+          "scope": "The proposition covers arbitrary pairs of finite simple graphs including noncoprime orders. The multiplicative structure and spectral projector questions have separate scopes.",
+          "source_statement": "The remark after Corollary 3.10 on p. 18 asks about unrestricted weak-product closure of equality in Theorem 1.1. The first clause of the second question on p. 32 restates it."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite sums and minima, SimpleGraph, complex exponential, square root and Hermitian adjacency spectra. The separate proof candidate imports the pinned TrureTuring module.",
+        "domains": "Finite simple graphs, cyclic labels represented by Fin of each graph’s order, real indicator and energy values, and complex Fourier entries.",
+        "evidence": {
+          "audit_sha256": "5b19201ddb489876c7eb123e318062ca2b8b14e3619efe23b9bc272c6f4bdd5b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6f426baca1c44691afbb7b355eba83161a6c23ea5f0b77d327a8084ab1053eb3"
+        },
+        "nonvacuity": "An equivFin labeling exists for each finite type. Parseval and positive edge count give a positive Fourier denominator. Both triangles in the fixed refutation satisfy the hypotheses.",
+        "preparer": "site-publication-c53098ac8d4a9e31cbab16018140fbb8eb39815a",
+        "reviewer": "site-review-ZbcdhH49wpkcpF3_2lfJdNsCj4nufL4tpxsfOPWrDkY",
+        "source_sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29",
+        "target_digest": "09bf6c42bb1d16562bb320e67e23ce0bc0e5493f3e338dc0bc98136bca84e779"
+      },
       "source": {
         "authors": [
           "V. Gupta",
@@ -38,7 +62,7 @@
         "revision": "c53098ac8d4a9e31cbab16018140fbb8eb39815a",
         "sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09bf6c42bb1d16562bb320e67e23ce0bc0e5493f3e338dc0bc98136bca84e779"
     }
   }
