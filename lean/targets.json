@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-071201-90E5-GuptaIosevichEdgeComplexityWeakProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "If two finite simple graphs $G$ and $H$ with at least one edge each attain the energy lower bound for edge complexity, must their weak product $G\\times H$ also attain it?\n\nEquivalently, is the following implication true for every such pair $G,H$?\n$$\n\\operatorname{FR}_{\\min}(G)=\\frac{E(G)}{\\sqrt{2s(G)}}\n\\quad\\text{and}\\quad\n\\operatorname{FR}_{\\min}(H)=\\frac{E(H)}{\\sqrt{2s(H)}}\n\\quad\\Longrightarrow\\quad\n\\operatorname{FR}_{\\min}(G\\times H)=\\frac{E(G\\times H)}{\\sqrt{2s(G\\times H)}}.\n$$",
+          "title": "Weak-product closure for graphs attaining the edge-complexity bound",
+          "value": "A product graph has a natural labeling by a product of cyclic groups, while edge complexity is defined using a single cyclic group. The question tests whether equality in the energy bound survives the weak product for arbitrary vertex counts."
+        },
+        "zh": {
+          "statement": "设有限简单图 $G$ 和 $H$ 各至少有一条边，且都达到边复杂度的能量下界。它们的弱积 $G\\times H$ 是否也达到该下界？\n\n也就是说，对每一对这样的 $G,H$，下列蕴含是否成立？\n$$\n\\operatorname{FR}_{\\min}(G)=\\frac{E(G)}{\\sqrt{2s(G)}}\n\\quad\\text{且}\\quad\n\\operatorname{FR}_{\\min}(H)=\\frac{E(H)}{\\sqrt{2s(H)}}\n\\quad\\Longrightarrow\\quad\n\\operatorname{FR}_{\\min}(G\\times H)=\\frac{E(G\\times H)}{\\sqrt{2s(G\\times H)}}.\n$$",
+          "title": "达到边复杂度下界的图对弱积是否封闭",
+          "value": "积图天然可用两个循环群的直积标号，而边复杂度使用单个循环群。这个问题问两个因子的顶点数任意时，弱积是否仍能达到能量下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. Gupta",
+          "A. Iosevich",
+          "J. Iosevich",
+          "B. Song",
+          "H. Tian"
+        ],
+        "locator": "§3.2, Remark immediately after Corollary 3.10, p. 18. The first clause of the second question in §7, p. 32, restates the same question.",
+        "path": "README.md",
+        "prior_credit": "Gupta, Iosevich, Iosevich, Song, and Tian posed unrestricted closure after proving closure for coprime orders in Proposition 3.7. The cited TrureTuring result refutes unrestricted closure using the weak product of two copies of the complete graph on three vertices.",
+        "revision": "c53098ac8d4a9e31cbab16018140fbb8eb39815a",
+        "sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29"
+      },
+      "state": "preparing",
+      "target_digest": "09bf6c42bb1d16562bb320e67e23ce0bc0e5493f3e338dc0bc98136bca84e779"
+    }
+  }
 }
