@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "If two finite simple graphs $G$ and $H$ with at least one edge each attain the energy lower bound for edge complexity, must their weak product $G\\times H$ also attain it?\n\nEquivalently, is the following implication true for every such pair $G,H$?\n$$\n\\operatorname{FR}_{\\min}(G)=\\frac{E(G)}{\\sqrt{2s(G)}}\n\\quad\\text{and}\\quad\n\\operatorname{FR}_{\\min}(H)=\\frac{E(H)}{\\sqrt{2s(H)}}\n\\quad\\Longrightarrow\\quad\n\\operatorname{FR}_{\\min}(G\\times H)=\\frac{E(G\\times H)}{\\sqrt{2s(G\\times H)}}.\n$$",
+      "id": "unrestricted-closure",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [DecidableEq V]\n    [Fintype W] [DecidableEq W] (G : SimpleGraph V) (H : SimpleGraph W)\n    [DecidableRel G.Adj] [DecidableRel H.Adj],\n    edgeComplexityAttainsEquality G → edgeComplexityAttainsEquality H →\n      edgeComplexityAttainsEquality (edgeComplexityWeakProduct G H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $X$ with $N$ vertices and $s(X)>0$ edges, let $E(X)=\\sum_{j=1}^{N}|\\lambda_j(X)|$, where $\\lambda_j(X)$ are the adjacency eigenvalues counted with multiplicity.",
+      "id": "positive-size-and-energy",
+      "lean_fragment": "noncomputable def edgeComplexityEnergy (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  ∑ j, |(G.isHermitian_adjMatrix ℝ).eigenvalues j|\n\nnoncomputable def edgeComplexitySize (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  G.edgeFinset.card\n\ndef edgeComplexityAttainsEquality (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  0 < edgeComplexitySize G ∧\n    edgeComplexityFRmin G = edgeComplexityEnergy G / Real.sqrt (2 * edgeComplexitySize G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bijection $\\sigma\\colon V(X)\\to\\mathbb Z_N$, let $f_\\sigma(x,y)$ be the indicator of adjacency of $\\sigma^{-1}(x)$ and $\\sigma^{-1}(y)$.",
+      "id": "labeling-and-indicator",
+      "lean_fragment": "noncomputable def edgeComplexityIndicator (G : SimpleGraph V) [DecidableRel G.Adj]\n    (σ : V ≃ Fin (Fintype.card V)) : Fin (Fintype.card V) → Fin (Fintype.card V) → ℝ :=\n  fun x y => if G.Adj (σ.symm x) (σ.symm y) then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widehat{f_\\sigma}(m,n)=\\frac1N\\sum_{x,y\\in\\mathbb Z_N} f_\\sigma(x,y)\\exp\\!\\left(-\\frac{2\\pi i(mx+ny)}{N}\\right),\n\\qquad\n\\operatorname{FR}_{\\min}(X)=\\min_\\sigma\\frac{\\|\\widehat{f_\\sigma}\\|_1}{\\|\\widehat{f_\\sigma}\\|_2}.\n$$",
+      "id": "two-dimensional-dft",
+      "lean_fragment": "noncomputable def edgeComplexityFourier {N : ℕ} (a : Fin N → Fin N → ℝ) (m n : Fin N) : ℂ :=\n  (1 / N : ℂ) * ∑ x, ∑ y, (a x y : ℂ) *\n    Complex.exp (-2 * Real.pi * Complex.I *\n      ((m.val * x.val + n.val * y.val : ℕ) : ℂ) / N)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\n\\widehat{f_\\sigma}(m,n)=\\frac1N\\sum_{x,y\\in\\mathbb Z_N} f_\\sigma(x,y)\\exp\\!\\left(-\\frac{2\\pi i(mx+ny)}{N}\\right),\n\\qquad\n\\operatorname{FR}_{\\min}(X)=\\min_\\sigma\\frac{\\|\\widehat{f_\\sigma}\\|_1}{\\|\\widehat{f_\\sigma}\\|_2}.\n$$\nHere $\\|\\cdot\\|_1$ is the sum of the absolute values of the entries and $\\|\\cdot\\|_2$ is the Frobenius norm. The minimum is over all bijections.",
+      "id": "fourier-ratio-and-minimum",
+      "lean_fragment": "noncomputable def edgeComplexityFourierRatio {N : ℕ} (a : Fin N → Fin N → ℝ) : ℝ :=\n  (∑ m, ∑ n, ‖edgeComplexityFourier a m n‖) /\n    Real.sqrt (∑ m, ∑ n, ‖edgeComplexityFourier a m n‖ ^ 2)\n\nnoncomputable def edgeComplexityFRmin (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  Finset.univ.inf' ⟨Fintype.equivFin V, Finset.mem_univ _⟩\n    (fun σ : V ≃ Fin (Fintype.card V) => edgeComplexityFourierRatio (edgeComplexityIndicator G σ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weak product has vertex set $V(G)\\times V(H)$, and $(g,h)$ is adjacent to $(g',h')$ exactly when $g$ is adjacent to $g'$ in $G$ and $h$ is adjacent to $h'$ in $H$.",
+      "id": "weak-product-adjacency",
+      "lean_fragment": "def edgeComplexityWeakProduct (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩\n\ninstance (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj] :\n    DecidableRel (edgeComplexityWeakProduct G H).Adj :=\n  fun x y => inferInstanceAs (Decidable (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its labelings use $\\mathbb Z_{|V(G)|\\,|V(H)|}$. The two vertex counts may have any common divisor.",
+      "id": "cyclic-labeling-of-product",
+      "lean_fragment": "noncomputable def edgeComplexityFRmin (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  Finset.univ.inf' ⟨Fintype.equivFin V, Finset.mem_univ _⟩\n    (fun σ : V ≃ Fin (Fintype.card V) => edgeComplexityFourierRatio (edgeComplexityIndicator G σ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c53098ac8d4a9e31cbab16018140fbb8eb39815a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the unrestricted two-factor closure implication, with a single cyclic labeling set for the product. The fixed TrureTuring refutation addresses that same implication.",
+      "credit": "V. Gupta, A. Iosevich, J. Iosevich, B. Song and H. Tian pose unrestricted closure in arXiv:2607.15598v1. The fixed TrureTuring declaration gives the later formal disproof by two triangles.",
+      "motivation": "For an equality-attaining graph the best cyclic labeling reaches the graph-energy bound. The paper asks whether weak products preserve this property once the orders may share a factor.",
+      "statement": "If two finite simple graphs $G$ and $H$ with at least one edge each attain the energy lower bound for edge complexity, must their weak product $G\\times H$ also attain it?\n\nEquivalently, is the following implication true for every such pair $G,H$?\n$$\n\\operatorname{FR}_{\\min}(G)=\\frac{E(G)}{\\sqrt{2s(G)}}\n\\quad\\text{and}\\quad\n\\operatorname{FR}_{\\min}(H)=\\frac{E(H)}{\\sqrt{2s(H)}}\n\\quad\\Longrightarrow\\quad\n\\operatorname{FR}_{\\min}(G\\times H)=\\frac{E(G\\times H)}{\\sqrt{2s(G\\times H)}}.\n$$",
+      "title": "Weak-product closure for graphs attaining the edge-complexity bound"
+    },
+    "zh": {
+      "contribution": "冻结目标把任意两有限简单图的弱积闭包写成全称蕴含，积图取遍到单一循环群的双射。固定的 TrureTuring 声明用两个三顶点完全图否证这一蕴含。",
+      "credit": "V. Gupta、A. Iosevich、J. Iosevich、B. Song 与 H. Tian 在 arXiv:2607.15598v1 提出不限制互素性的闭包问题。后续形式化否证归于 TrureTuring 团队。",
+      "motivation": "顶点数互素时，两个循环群的直积可识别为单个循环群。原文问两个因子均达到图能量下界时，去掉互素条件后弱积是否仍达到下界。",
+      "statement": "设有限简单图 $G$ 和 $H$ 各至少有一条边，且都达到边复杂度的能量下界。它们的弱积 $G\\times H$ 是否也达到该下界？\n\n也就是说，对每一对这样的 $G,H$，下列蕴含是否成立？\n$$\n\\operatorname{FR}_{\\min}(G)=\\frac{E(G)}{\\sqrt{2s(G)}}\n\\quad\\text{且}\\quad\n\\operatorname{FR}_{\\min}(H)=\\frac{E(H)}{\\sqrt{2s(H)}}\n\\quad\\Longrightarrow\\quad\n\\operatorname{FR}_{\\min}(G\\times H)=\\frac{E(G\\times H)}{\\sqrt{2s(G\\times H)}}.\n$$",
+      "title": "达到边复杂度下界的图对弱积是否封闭"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-071201-90E5-GuptaIosevichEdgeComplexityWeakProduct",
+  "review_scope": {
+    "boundary_cases": "Graphs with zero edges are outside attainment. Positive factor sizes ensure positive product size. Coprime orders are the proved special case in the source.",
+    "correspondence": {
+      "conclusion": "The weak product attains the energy lower bound evaluated on its own graph. Its positive edge count follows from the factor premises.",
+      "correspondence": "Fintype and SimpleGraph give the graph domain, finite equivalences give the cyclic labels, and the explicit sums and eigenvalues give the ratio and energy. Conjoined adjacency gives Definition 3.1.",
+      "definitions": "Section 1 defines the adjacency indicator, two-dimensional DFT, both norms, the minimum Fourier ratio and adjacency energy. Definition 3.1 specifies the weak product.",
+      "hypotheses": "Both graphs are finite, simple and have at least one edge. Each attains the energy lower bound. Their orders may have any common divisor.",
+      "reviewer": "site-review-ZbcdhH49wpkcpF3_2lfJdNsCj4nufL4tpxsfOPWrDkY",
+      "scope": "The proposition covers arbitrary pairs of finite simple graphs including noncoprime orders. The multiplicative structure and spectral projector questions have separate scopes.",
+      "source_statement": "The remark after Corollary 3.10 on p. 18 asks about unrestricted weak-product closure of equality in Theorem 1.1. The first clause of the second question on p. 32 restates it."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite sums and minima, SimpleGraph, complex exponential, square root and Hermitian adjacency spectra. The separate proof candidate imports the pinned TrureTuring module.",
+    "domains": "Finite simple graphs, cyclic labels represented by Fin of each graph’s order, real indicator and energy values, and complex Fourier entries.",
+    "nonvacuity": "An equivFin labeling exists for each finite type. Parseval and positive edge count give a positive Fourier denominator. Both triangles in the fixed refutation satisfy the hypotheses.",
+    "preparer": "site-publication-c53098ac8d4a9e31cbab16018140fbb8eb39815a",
+    "reviewer": "site-review-ZbcdhH49wpkcpF3_2lfJdNsCj4nufL4tpxsfOPWrDkY",
+    "source_sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29",
+    "target_digest": "09bf6c42bb1d16562bb320e67e23ce0bc0e5493f3e338dc0bc98136bca84e779"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "V. Gupta",
+      "A. Iosevich",
+      "J. Iosevich",
+      "B. Song",
+      "H. Tian"
+    ],
+    "locator": "§3.2, Remark immediately after Corollary 3.10, p. 18. The first clause of the second question in §7, p. 32, restates the same question.",
+    "path": "README.md",
+    "prior_credit": "Gupta, Iosevich, Iosevich, Song, and Tian posed unrestricted closure after proving closure for coprime orders in Proposition 3.7. The cited TrureTuring result refutes unrestricted closure using the weak product of two copies of the complete graph on three vertices.",
+    "revision": "c53098ac8d4a9e31cbab16018140fbb8eb39815a",
+    "sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29"
+  },
+  "source_digest": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29",
+  "sources": {
+    "README.md": {
+      "sha256": "d5fa094a2cf9bc9b486a342fe103ca2a69a35917ef623654090984a469460c29"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nvariable {V W : Type} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]\n\nnoncomputable def edgeComplexityIndicator (G : SimpleGraph V) [DecidableRel G.Adj]\n    (σ : V ≃ Fin (Fintype.card V)) : Fin (Fintype.card V) → Fin (Fintype.card V) → ℝ :=\n  fun x y => if G.Adj (σ.symm x) (σ.symm y) then 1 else 0\n\nnoncomputable def edgeComplexityFourier {N : ℕ} (a : Fin N → Fin N → ℝ) (m n : Fin N) : ℂ :=\n  (1 / N : ℂ) * ∑ x, ∑ y, (a x y : ℂ) *\n    Complex.exp (-2 * Real.pi * Complex.I *\n      ((m.val * x.val + n.val * y.val : ℕ) : ℂ) / N)\n\nnoncomputable def edgeComplexityFourierRatio {N : ℕ} (a : Fin N → Fin N → ℝ) : ℝ :=\n  (∑ m, ∑ n, ‖edgeComplexityFourier a m n‖) /\n    Real.sqrt (∑ m, ∑ n, ‖edgeComplexityFourier a m n‖ ^ 2)\n\nnoncomputable def edgeComplexityFRmin (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  Finset.univ.inf' ⟨Fintype.equivFin V, Finset.mem_univ _⟩\n    (fun σ : V ≃ Fin (Fintype.card V) => edgeComplexityFourierRatio (edgeComplexityIndicator G σ))\n\nnoncomputable def edgeComplexityEnergy (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  ∑ j, |(G.isHermitian_adjMatrix ℝ).eigenvalues j|\n\nnoncomputable def edgeComplexitySize (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  G.edgeFinset.card\n\ndef edgeComplexityAttainsEquality (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=\n  0 < edgeComplexitySize G ∧\n    edgeComplexityFRmin G = edgeComplexityEnergy G / Real.sqrt (2 * edgeComplexitySize G)\n\ndef edgeComplexityWeakProduct (G : SimpleGraph V) (H : SimpleGraph W) : SimpleGraph (V × W) where\n  Adj x y := G.Adj x.1 y.1 ∧ H.Adj x.2 y.2\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => G.irrefl h.1⟩\n\ninstance (G : SimpleGraph V) (H : SimpleGraph W) [DecidableRel G.Adj] [DecidableRel H.Adj] :\n    DecidableRel (edgeComplexityWeakProduct G H).Adj :=\n  fun x y => inferInstanceAs (Decidable (G.Adj x.1 y.1 ∧ H.Adj x.2 y.2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [DecidableEq V]\n    [Fintype W] [DecidableEq W] (G : SimpleGraph V) (H : SimpleGraph W)\n    [DecidableRel G.Adj] [DecidableRel H.Adj],\n    edgeComplexityAttainsEquality G → edgeComplexityAttainsEquality H →\n      edgeComplexityAttainsEquality (edgeComplexityWeakProduct G H)\n",
+    "state": "preparing",
+    "target_digest": "09bf6c42bb1d16562bb320e67e23ce0bc0e5493f3e338dc0bc98136bca84e779"
+  },
+  "target_id": "proposition"
+}
